@@ -1,0 +1,31 @@
+{
+  "manifest_version": 2,
+  "name": "Local AI Text Refiner",
+  "version": "1.0",
+  "description": "Улучшает выделенный текст через локальную нейросеть",
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "clipboardWrite",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:11434/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "local-ai-refiner@my-extension",
+      "strict_min_version": "109.0"
+    }
+  }
+}
